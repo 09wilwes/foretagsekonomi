@@ -3,34 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flashcards – Företagsekonomi 1 (Kapitel 11 & 12)</title>
+<title>Instuderingsfrågor – Kap 11 & 12 – Företagsekonomi 1</title>
 <style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --back-bg: #eff6ff;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #f4f6f9;
-    color: #1e293b;
+    background: var(--bg);
+    color: var(--text);
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 2rem 1rem;
+    padding: 0 1rem 2.5rem;
     margin: 0;
+    min-height: 100vh;
   }
-  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; text-align: center; }
-  p.sub { color: #64748b; margin-top: 0; margin-bottom: 1.5rem; font-size: 0.95rem; }
-  .progress { font-weight: 600; margin-bottom: 1rem; color: #334155; }
+  nav {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    transition: all 0.2s;
+  }
+  nav a:hover {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  nav a.active {
+    background: var(--primary);
+    color: white;
+  }
+  h1 {
+    font-size: 1.45rem;
+    margin: 0.75rem 0 0.25rem;
+    text-align: center;
+  }
+  p.sub {
+    color: var(--muted);
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+  }
+  .dir-badge {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
   .card-container {
     perspective: 1000px;
     width: 100%;
     max-width: 600px;
-    height: 300px;
+    height: 310px;
     cursor: pointer;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+    -webkit-tap-highlight-color: transparent;
   }
   .card {
     width: 100%;
     height: 100%;
     position: relative;
-    transition: transform 0.5s;
+    transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
     transform-style: preserve-3d;
   }
   .card.flipped { transform: rotateY(180deg); }
@@ -39,90 +104,183 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    background: white;
+    -webkit-backface-visibility: hidden;
+    background: var(--card-bg);
     border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 2rem;
-    box-sizing: border-box;
+    padding: 2rem 1.5rem;
     text-align: center;
+    overflow-y: auto;
   }
   .back {
     transform: rotateY(180deg);
-    background: #eff6ff;
+    background: var(--back-bg);
     border: 2px solid #bfdbfe;
   }
   .label {
     position: absolute;
-    top: 1rem;
-    left: 1.25rem;
-    font-size: 0.75rem;
+    top: 0.9rem;
+    left: 1.15rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #64748b;
+    letter-spacing: 0.06em;
+    color: var(--muted);
     font-weight: 700;
   }
   .content {
     font-size: 1.2rem;
     line-height: 1.5;
+    font-weight: 500;
+  }
+  .term-style {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #0f172a;
   }
   .controls {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 0.6rem;
+  }
+  .secondary-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    width: 100%;
+    max-width: 600px;
   }
   button {
-    background: #2563eb;
+    background: var(--primary);
     color: white;
     border: none;
-    padding: 0.75rem 1.25rem;
-    border-radius: 8px;
-    font-size: 1rem;
+    padding: 0.8rem 0.75rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    touch-action: manipulation;
   }
-  button.secondary { background: #e2e8f0; color: #1e293b; }
-  button:hover { opacity: 0.9; }
+  button:active { transform: scale(0.98); }
+  button.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+  button.secondary:hover { background: #cbd5e1; }
+  button.primary:hover { background: var(--primary-dark); }
+  @media (max-width: 480px) {
+    .card-container { height: 280px; }
+    .content { font-size: 1.08rem; }
+    .term-style { font-size: 1.35rem; }
+    button { padding: 0.75rem 0.5rem; font-size: 0.9rem; }
+  }
 </style>
 </head>
 <body>
-  <h1>Företagsekonomi 1 – Kapitel 11 & 12</h1>
-  <p class="sub">Klicka på kortet (eller tryck Mellanslag) för att vända</p>
-  <div class="progress" id="progress">Kort 1 av 38</div>
+  <nav>
+    <a href="index.html" class="active">Instuderingsfrågor</a>
+    <a href="begrepp.html" class="">Begrepp &amp; Glosor</a>
+  </nav>
+
+  <h1>Instuderingsfrågor – Kap 11 & 12</h1>
+  <p class="sub">Tryck på kortet (eller Mellanslag) för att vända</p>
+
+  <div class="status-bar">
+    <span id="progress">Kort 1 av 38</span>
+    <span class="dir-badge" id="dir-badge">Fråga → Svar</span>
+  </div>
+
   <div class="card-container" onclick="flipCard()">
     <div class="card" id="card">
       <div class="face front">
-        <span class="label">Fråga</span>
+        <span class="label" id="front-label">Fråga</span>
         <div class="content" id="front-text"></div>
       </div>
       <div class="face back">
-        <span class="label">Svar</span>
+        <span class="label" id="back-label">Svar</span>
         <div class="content" id="back-text"></div>
       </div>
     </div>
   </div>
+
   <div class="controls">
     <button class="secondary" onclick="prevCard()">← Föregående</button>
-    <button onclick="flipCard()">Vänd kort</button>
+    <button class="primary" onclick="flipCard()">Vänd kort</button>
     <button class="secondary" onclick="nextCard()">Nästa →</button>
-    <button class="secondary" onclick="shuffleCards()">Blanda</button>
   </div>
+  <div class="secondary-controls">
+    <button class="secondary" onclick="toggleDirection()">⇄ Byt håll</button>
+    <button class="secondary" onclick="shuffleCards()">🔀 Blanda kort</button>
+  </div>
+
 <script>
   let cards = [{"q": "11:1 A. Vad menas med begreppet intäkt?", "a": "Värdet av sålda varor och utförda tjänster under en viss period (t.ex. ett år eller en månad)."}, {"q": "11:1 B. Hur beräknas resultatet?", "a": "Resultat = Intäkter - Kostnader. (Är intäkterna större blir det vinst, är kostnaderna större blir det förlust)."}, {"q": "11:1 C. Hur uppkommer en kostnad?", "a": "När en resurs förbrukas i företaget under en viss period (t.ex. när varor säljs, el används eller en maskin slits)."}, {"q": "11:1 D. Vad är en kalkyl för något?", "a": "En ekonomisk beräkning som görs i förväg för att räkna ut vad en vara eller tjänst kommer att kosta, vilket pris man bör ta eller om en satsning är lönsam."}, {"q": "11:1 E. Nämn en fördel med att använda ett kalkylprogram.", "a": "Det räknar automatiskt om resultatet direkt om man ändrar en siffra (simulering), och minskar risken för slarvfel i uträkningarna."}, {"q": "11:1 F. Nämn två kalkylprogram som används.", "a": "Microsoft Excel och Google Kalkylark (Sheets) (även Apple Numbers är vanligt)."}, {"q": "11:1 G. Förklara vad som händer i en cell där det står: =A1+A2.", "a": "Programmet hämtar värdet som står i cell A1 och adderar (plussar ihop) det med värdet som står i cell A2, och visar summan i den aktuella cellen."}, {"q": "11:1 H. När uppstår en inbetalning respektive en utbetalning?", "a": "När pengar faktiskt flyttas in till företagets kassa/bankkonto (inbetalning) eller lämnar företagets kassa/bankkonto (utbetalning)."}, {"q": "11:1 I. Förklara skillnaden mellan inkomst och intäkt.", "a": "Inkomst uppstår vid själva försäljningstillfället (när fakturan skickas). Intäkt är den periodiserade inkomsten – alltså den del av inkomsten som hör till en specifik tidsperiod."}, {"q": "11:1 J. Förklara skillnaden mellan kostnad och utbetalning.", "a": "Utbetalning är när pengar betalas ut. Kostnad är värdet av den resurs som faktiskt förbrukas under perioden (t.ex. en dator för 15 000 kr som håller i 3 år ger 15 000 kr i utbetalning direkt, men 5 000 kr i kostnad per år)."}, {"q": "11:1 K. Hur beräknas värdeminskning?", "a": "Värdeminskning per år = Inköpspris (anskaffningsvärde) / Ekonomisk livslängd (antal år)."}, {"q": "11:1 L. Vad är ekonomisk livslängd?", "a": "Den tid (antal år) som det är ekonomiskt lönsamt att använda en investering (t.ex. en maskin eller bil) innan den blir för dyr i drift/reparation eller omodern."}, {"q": "11:1 M. Vad är varukostnad?", "a": "Vad de varor som företaget faktiskt har sålt under perioden kostade att köpa in (alltså inte de varor som fortfarande ligger kvar i lagret)."}, {"q": "11:1 N. Förklara begreppet ränta.", "a": "Kostnaden (priset) för att låna pengar, eller ersättningen man får för att spara/låna ut pengar."}, {"q": "11:1 O. Vad är en amortering?", "a": "En avbetalning på själva lånebeloppet (skulden minskar)."}, {"q": "11:1 P. Vilka faktorer påverkar försäljningspriset?", "a": "Företagets egna kostnader, konkurrenternas priser, kundernas efterfrågan (betalningsvilja) samt vilken vinst företaget vill göra."}, {"q": "11:1 Q. Hur fungerar divisionsmetoden?", "a": "En kalkylmetod för företag som säljer en enda (eller väldigt likartad) vara/tjänst. Man delar företagets totala kostnader med antalet tillverkade/sålda enheter för att få fram kostnaden per styck."}, {"q": "11:1 R. Vad menas med att resultatet måste vara rättvisande?", "a": "Att man bara tar med de intäkter och kostnader som verkligen hör till den aktuella tidsperioden (periodisering), så att vinsten inte ser konstlat hög eller låg ut."}, {"q": "11:2 A. Varför blir inte intäkter och inbetalningar samma belopp?", "a": "Dels på grund av kredittider (kunden köper på faktura i december men betalar i januari – intäkten hamnar i år 1, inbetalningen i år 2). Dels på grund av förskottsbetalningar eller att man får in pengar som inte är en försäljningsintäkt (t.ex. ett banklån)."}, {"q": "11:2 B. Hur påverkar ett större lager resultatet?", "a": "Det påverkar resultatet positivt (ger högre vinst/mindre kostnad) jämfört med om allt sålts eller slängts, eftersom osålda varor i lagret inte räknas som en varukostnad förrän de säljs. Om lagret ökat drar man bort lagerökningen från inköpen för att få fram den verkliga varukostnaden."}, {"q": "11:2 C. En amortering är ingen kostnad. Hur kan det komma sig?", "a": "En kostnad kräver att en resurs förbrukas och företaget blir fattigare. Vid en amortering minskar pengarna på bankkontot (utbetalning), men samtidigt minskar företagets skuld med exakt samma belopp. Företagets förmögenhet är oförändrad (till skillnad från ränta, som är en kostnad)."}, {"q": "12:1 A. Vad menas med försäljningsvolym?", "a": "Hur mycket ett företag säljer, mätt antingen i antal stycken (t.ex. 500 sålda tröjor) eller i kronor (omsättning)."}, {"q": "12:1 B. Vad menas med att en kostnad är fast?", "a": "En kostnad som är lika stor oavsett hur mycket företaget producerar eller säljer (t.ex. lokalhyra, försäkringar eller fast lön)."}, {"q": "12:1 C. Vad menas med att en kostnad är rörlig?", "a": "En kostnad som förändras i takt med försäljnings- eller produktionsvolymen (t.ex. råvaror och varuinköp)."}, {"q": "12:1 D. Vad betyder totala kostnader?", "a": "Summan av företagets fasta kostnader och rörliga kostnader (TK = FK + RK)."}, {"q": "12:1 E. Vad menas med ledig kapacitet?", "a": "Att företaget har utrymme att producera eller sälja mer med sina befintliga resurser (t.ex. lediga platser i en restaurang eller maskiner som inte går för fullt), utan att de fasta kostnaderna ökar."}, {"q": "12:1 F. Vad innebär det att ett företag uppvisar nollresultat?", "a": "Att intäkterna är exakt lika stora som kostnaderna (Intäkter = Kostnader). Företaget går varken med vinst eller förlust."}, {"q": "12:1 G. Vad kallas den verksamhetsvolym där resultatet blir 0 kronor?", "a": "Nollpunkt (eller kritisk punkt / break-even)."}, {"q": "12:1 H. Vad betyder lönsamhetspunkt?", "a": "Den försäljningsvolym där företaget börjar gå med vinst (alltså direkt efter att man har passerat nollpunkten)."}, {"q": "12:1 I. Ge exempel på ett tjänsteföretag som endast producerar och säljer en typ av tjänst.", "a": "En biltvätt som bara erbjuder ett standardprogram, en färja mellan två öar, eller ett solarium med en enda prismodell."}, {"q": "12:1 J. Ge exempel på ett tjänsteföretag som producerar och säljer flera olika tjänster.", "a": "En frisörsalong (klippning, färgning, styling), en bilverkstad (service, däckbyte, reparationer) eller en advokatbyrå."}, {"q": "12:1 K. Vad är ett resultatdiagram?", "a": "Ett linjediagram som visar hur företagets intäkter och totala kostnader förändras vid olika försäljningsvolymer. Där linjerna korsar varandra ligger nollpunkten."}, {"q": "12:1 L. Hur beräknas säkerhetsmarginalen?", "a": "Säkerhetsmarginal = Verklig (eller budgeterad) försäljning - Nollpunktsförsäljning. (Den visar hur mycket försäljningen kan minska innan företaget börjar gå med förlust)."}, {"q": "12:1 M. Vad kan du som företagare göra när resultatet är för lågt?", "a": "Höja priset, sälja en större volym (t.ex. genom marknadsföring), eller sänka företagets fasta och/eller rörliga kostnader."}, {"q": "12:1 N. Vad ska vinsten räcka till?", "a": "Skatt till staten, avkastning (utdelning) till ägarna, amortering på lån samt att sparas i företaget för framtida investeringar eller som en buffert för sämre tider."}, {"q": "12:2 A. Vilka kostnader är fasta respektive rörliga i din privatekonomi?", "a": "Fasta kostnader: Mobilabonnemang, gymkort, streamingtjänster (kostar lika mycket varje månad). Rörliga kostnader: Kläder, fika/utemat, nöjen, biobesök (beror på hur mycket du väljer att konsumera)."}, {"q": "12:2 B. Varför är det viktigt för ett företag att känna till sin nollpunkt?", "a": "För att veta exakt hur mycket man minst måste sälja för att täcka alla kostnader och undvika förlust. Det hjälper företaget att sätta rätt priser, planera budgeten och se hur känsligt företaget är om försäljningen minskar."}, {"q": "12:2 C. Vilka för- respektive nackdelar finns det med att spara sig ur en kris?", "a": "Fördelar: Ger snabb effekt på resultatet eftersom kostnaderna minskar direkt utan att man behöver hitta nya kunder. Nackdelar: Om man drar ner på marknadsföring, kvalitet eller personal kan kunderna bli missnöjda och försäljningen minska ännu mer på lång sikt."}];
   let idx = 0;
+  let reversed = false;
+  const isVocab = false;
+  const labelA = "Fråga";
+  const labelB = "Svar";
+
   function render() {
-    document.getElementById('card').classList.remove('flipped');
-    document.getElementById('front-text').textContent = cards[idx].q;
-    document.getElementById('back-text').textContent = cards[idx].a;
+    const cardEl = document.getElementById('card');
+    cardEl.classList.remove('flipped');
+    
+    const frontEl = document.getElementById('front-text');
+    const backEl = document.getElementById('back-text');
+    const frontLbl = document.getElementById('front-label');
+    const backLbl = document.getElementById('back-label');
+    const badge = document.getElementById('dir-badge');
+
+    if (!reversed) {
+      frontEl.textContent = cards[idx].q;
+      backEl.textContent = cards[idx].a;
+      frontLbl.textContent = labelA;
+      backLbl.textContent = labelB;
+      badge.textContent = `${labelA} → ${labelB}`;
+      if (isVocab) {
+        frontEl.classList.add('term-style');
+        backEl.classList.remove('term-style');
+      }
+    } else {
+      frontEl.textContent = cards[idx].a;
+      backEl.textContent = cards[idx].q;
+      frontLbl.textContent = labelB;
+      backLbl.textContent = labelA;
+      badge.textContent = `${labelB} → ${labelA}`;
+      if (isVocab) {
+        frontEl.classList.remove('term-style');
+        backEl.classList.add('term-style');
+      }
+    }
     document.getElementById('progress').textContent = `Kort ${idx + 1} av ${cards.length}`;
   }
-  function flipCard() { document.getElementById('card').classList.toggle('flipped'); }
-  function nextCard() { idx = (idx + 1) % cards.length; render(); }
-  function prevCard() { idx = (idx - 1 + cards.length) % cards.length; render(); }
+
+  function flipCard() {
+    document.getElementById('card').classList.toggle('flipped');
+  }
+
+  function nextCard() {
+    idx = (idx + 1) % cards.length;
+    render();
+  }
+
+  function prevCard() {
+    idx = (idx - 1 + cards.length) % cards.length;
+    render();
+  }
+
+  function toggleDirection() {
+    reversed = !reversed;
+    render();
+  }
+
   function shuffleCards() {
     for (let i = cards.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -131,11 +289,13 @@
     idx = 0;
     render();
   }
+
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Space') { e.preventDefault(); flipCard(); }
     if (e.code === 'ArrowRight') nextCard();
     if (e.code === 'ArrowLeft') prevCard();
   });
+
   render();
 </script>
 </body>
